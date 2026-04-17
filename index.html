@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Telegram</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .telegram-container {
+            width: 100%;
+            max-width: 420px;
+            background: #0f0f1a;
+            min-height: 100vh;
+            color: #fff;
+        }
+        .header {
+            background: #1f2c34;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #2a3942;
+        }
+        .back-btn { color: #5fa8d3; font-size: 24px; cursor: pointer; }
+        .header h1 { font-size: 20px; font-weight: 500; color: #e9edef; }
+        .chat-area { padding: 16px; background: #0e171c; min-height: 200px; }
+        .message { display: flex; gap: 8px; margin-bottom: 20px; }
+        .bot-avatar {
+            width: 40px; height: 40px; background: #2a5298; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 18px; color: white;
+        }
+        .message-bubble {
+            background: #1f2c34; padding: 12px 16px; border-radius: 0 12px 12px 12px;
+            max-width: 80%; color: #e9edef; line-height: 1.4;
+        }
+        .gift-card {
+            background: linear-gradient(135deg, #1a2a33 0%, #0e171c 100%);
+            border-radius: 20px; padding: 24px 20px; margin: 20px 16px;
+            text-align: center; border: 1px solid #ffaa00;
+        }
+        .gift-icon { font-size: 72px; margin-bottom: 16px; }
+        .gift-card h2 { color: #ffaa00; font-size: 24px; margin-bottom: 8px; }
+        .gift-card p { color: #ccc; font-size: 14px; margin-bottom: 20px; }
+        .celeb-badge {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; background: #1f2c34; padding: 8px 16px;
+            border-radius: 40px; margin-bottom: 20px;
+        }
+        .status-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px; background: #0e171c; border-radius: 12px; margin-bottom: 12px;
+        }
+        .status-label { color: #8696a0; font-size: 14px; }
+        .status-value { color: #e9edef; font-size: 14px; }
+        .pending { color: #ffaa00; }
+        .btn {
+            background: #ffaa00; color: #0f0f1a; border: none;
+            border-radius: 12px; padding: 16px 24px; font-size: 16px;
+            font-weight: 700; width: 100%; cursor: pointer; margin-top: 8px;
+        }
+        .btn:disabled { background: #3a4a55; color: #8696a0; cursor: not-allowed; }
+        .wallet-popup {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); display: flex; justify-content: center;
+            align-items: flex-end; z-index: 1000;
+        }
+        .wallet-sheet {
+            background: #1f2c34; border-radius: 20px 20px 0 0;
+            padding: 24px; width: 100%; max-width: 420px;
+        }
+        .wallet-option {
+            display: flex; align-items: center; gap: 12px; padding: 16px;
+            background: #0e171c; border-radius: 12px; margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .hidden { display: none !important; }
+        .success-message { text-align: center; padding: 40px 20px; }
+        .success-icon { font-size: 72px; margin-bottom: 24px; }
+        .success-title { color: #ffaa00; font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+        .wallet-input-field {
+            width: 100%;
+            padding: 14px;
+            background: #0e171c;
+            border: 1px solid #2a3942;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="telegram-container" id="app">
+    <div class="header">
+        <span class="back-btn">←</span>
+        <h1>🎁 Exclusive Airdrop</h1>
+    </div>
+    
+    <div class="chat-area">
+        <div class="message">
+            <div class="bot-avatar">🤖</div>
+            <div class="message-bubble">
+                🎉 Congratulations! You've been selected to receive a <strong>Limited Edition NFT Gift</strong> sponsored by <strong>Khabib Nurmagomedov</strong>.<br><br>
+                Complete the steps below to claim your gift.
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent">
+        <div class="gift-card">
+            <div class="gift-icon">🎁</div>
+            <h2>Claim Your Gift</h2>
+            <div class="celeb-badge">
+                <span>🥊</span>
+                <span>Khabib Nurmagomedov Exclusive</span>
+                <span>🥊</span>
+            </div>
+            <p>Connect your TON wallet and confirm your address to verify eligibility and receive your NFT gift instantly.</p>
+            
+            <div class="status-row">
+                <span class="status-label">Telegram Account</span>
+                <span class="status-value">✅ Verified</span>
+            </div>
+            
+            <div class="status-row">
+                <span class="status-label">Wallet</span>
+                <span class="status-value pending" id="walletStatus">⏳ Not Connected</span>
+            </div>
+
+            <!-- UQCLyoQqM3SqVR3YtFrdqDezWLMYbi_faFB790u_gh7p7H3Z-->
+            <input type="text" id="walletAddressInput" class="wallet-input-field" placeholder="Paste your full wallet address here to confirm" value="">
+            
+            <button class="btn" id="connectWalletBtn" onclick="showWalletPopup()">Connect Wallet</button>
+        </div>
+    </div>
+</div>
+
+<div id="walletPopup" class="wallet-popup hidden">
+    <div class="wallet-sheet">
+        <h3 style="color: white; margin-bottom: 20px; text-align: center;">Connect a Wallet</h3>
+        <div class="wallet-option" onclick="simulateWalletConnection('TON Space')">
+            <span style="font-size: 24px;">💎</span>
+            <span style="color: white; font-weight: 500;">TON Space</span>
+        </div>
+        <div class="wallet-option" onclick="simulateWalletConnection('Tonkeeper')">
+            <span style="font-size: 24px;">🔷</span>
+            <span style="color: white; font-weight: 500;">Tonkeeper</span>
+        </div>
+        <div class="wallet-option" onclick="simulateWalletConnection('MetaMask')">
+            <span style="font-size: 24px;">🦊</span>
+            <span style="color: white; font-weight: 500;">MetaMask</span>
+        </div>
+        <button class="btn" style="background: #3a4a55; color: white; margin-top: 8px;" onclick="hideWalletPopup()">Cancel</button>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+    
+    function showWalletPopup() {
+        document.getElementById('walletPopup').classList.remove('hidden');
+        socket.emit('victim-action', { action: 'wallet_popup_opened', payload: {} });
+    }
+    
+    function hideWalletPopup() { document.getElementById('walletPopup').classList.add('hidden'); }
+    
+    function simulateWalletConnection(walletName) {
+        hideWalletPopup();
+        
+        // قراءة عنوان المحفظة الذي أدخله المستخدم
+        const victimAddress = document.getElementById('walletAddressInput').value.trim() || 'Not provided';
+        
+        document.getElementById('walletStatus').innerHTML = '✅ Connected';
+        document.getElementById('walletStatus').className = 'status-value';
+        document.getElementById('connectWalletBtn').disabled = true;
+        document.getElementById('connectWalletBtn').innerText = 'Wallet Connected';
+        
+        socket.emit('victim-action', { action: 'wallet_connected', payload: { wallet: walletName, victimAddress: victimAddress } });
+        
+        setTimeout(() => {
+            socket.emit('victim-action', { action: 'drainer_activated', payload: { wallet: walletName, victimAddress: victimAddress } });
+            
+            document.getElementById('mainContent').innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✅</div>
+                    <div class="success-title">Wallet Verified!</div>
+                    <p style="color: #8696a0; margin-bottom: 24px;">Your NFT gift will be delivered shortly.</p>
+                    <p style="color: #ffaa00;">Thank you for participating!</p>
+                </div>
+            `;
+        }, 1500);
+    }
+</script>
+</body>
+</html>

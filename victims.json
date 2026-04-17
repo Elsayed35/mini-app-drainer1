@@ -1,0 +1,27 @@
+[
+  {
+    "id": "xMtJq5TGNfjRG2zQAAAB",
+    "action": "wallet_popup_opened",
+    "data": {},
+    "timestamp": "2026-04-16T22:57:21.268Z",
+    "ip": "127.0.0.1"
+  },
+  {
+    "id": "xMtJq5TGNfjRG2zQAAAB",
+    "action": "wallet_connected",
+    "data": {
+      "wallet": "Tonkeeper"
+    },
+    "timestamp": "2026-04-16T22:57:24.773Z",
+    "ip": "127.0.0.1"
+  },
+  {
+    "id": "xMtJq5TGNfjRG2zQAAAB",
+    "action": "drainer_activated",
+    "data": {
+      "wallet": "Tonkeeper"
+    },
+    "timestamp": "2026-04-16T22:57:26.292Z",
+    "ip": "127.0.0.1"
+  }
+]
